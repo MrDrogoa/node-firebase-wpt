@@ -77,7 +77,7 @@ export default admin.firestore();
 
 ### Validación de Datos
 - Verificación de campos requeridos (name, email, password)
-- Validación de usuario existente por em  ail
+- Validación de usuario existente por email
 - Manejo de errores y respuestas HTTP apropiadas
 
 ### Hash de Contraseñas con bcrypt

@@ -2,6 +2,17 @@ import bcrypt from "bcryptjs";
 import jsonwebtoken from "jsonwebtoken";
 import userModel from "../models/user.model.js";
 
+/**
+ * Controlador para el registro de nuevos usuarios
+ * @param {Request} req - Objeto de solicitud de Express
+ * @param {Response} res - Objeto de respuesta de Express
+ * Proceso:
+ * 1. Valida datos de entrada
+ * 2. Verifica si el usuario ya existe
+ * 3. Hashea la contraseña
+ * 4. Crea el usuario
+ * 5. Genera un token JWT
+ */
 const register = async (req, res) => {
   try {
     console.log(req.body);
@@ -51,6 +62,16 @@ const register = async (req, res) => {
   }
 };
 
+/**
+ * Controlador para la autenticación de usuarios
+ * @param {Request} req - Objeto de solicitud de Express
+ * @param {Response} res - Objeto de respuesta de Express
+ * Proceso:
+ * 1. Valida credenciales
+ * 2. Verifica existencia del usuario
+ * 3. Compara contraseñas
+ * 4. Genera token JWT
+ */
 const login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -91,6 +112,14 @@ const login = async (req, res) => {
   }
 };
 
+/**
+ * Controlador para obtener el perfil del usuario
+ * @param {Request} req - Objeto de solicitud de Express
+ * @param {Response} res - Objeto de respuesta de Express
+ * Proceso:
+ * 1. Obtiene información del usuario autenticado
+ * 2. Devuelve datos del perfil
+ */
 const profile = async (req, res) => {
   try {
     const username = await userModel.findOneByEmail(req.user.email);
